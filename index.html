@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gym">
+<title>Gym · Machine Push / Pull / Legs</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">PPL</span><div><h1>Machine Push · Pull · Legs</h1><p>3 days a week · beginner friendly</p></div></div>
+  <nav class="tabs" id="tabs">
+    <a href="#push" data-tab="push">Push</a>
+    <a href="#pull" data-tab="pull">Pull</a>
+    <a href="#legs" data-tab="legs">Legs</a>
+    <a href="#guide" data-tab="guide">Guide</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<template id="guide-tpl">
+  <section class="guide">
+    <div class="card">
+      <h2>Your week</h2>
+      <div class="week">
+        <div class="d push"><b>Mon</b><span>Push</span></div>
+        <div class="d walk"><b>Tue</b><span>Walk</span></div>
+        <div class="d pull"><b>Wed</b><span>Pull</span></div>
+        <div class="d walk"><b>Thu</b><span>Walk</span></div>
+        <div class="d legs"><b>Fri</b><span>Legs</span></div>
+        <div class="d walk"><b>Sat</b><span>Active</span></div>
+        <div class="d rest"><b>Sun</b><span>Rest</span></div>
+      </div>
+      <p class="muted">Any three days work, as long as there is a day off between gym days. On the other days aim for 8,000–10,000 steps; a swim or a long walk on Saturday is a bonus.</p>
+    </div>
+
+    <div class="card">
+      <h2>12-week progression</h2>
+      <ol class="phases">
+        <li><b>Weeks 1–2 · Learn.</b> Do only <em>2 sets</em> of everything with a weight that feels easy to moderate. Learn the seat settings and write them down.</li>
+        <li><b>Weeks 3–8 · Build.</b> Do the full sets. Stop each set with about <em>2–3 reps left in the tank</em>.</li>
+        <li><b>Weeks 9–12 · Push.</b> On the last set of each exercise, go until you have about <em>1 rep left</em>. Optionally add a set to the first two exercises of each day.</li>
+        <li><b>Week 13 · Easy week.</b> Same exercises at about 60 % of your weights, then start again from week 3 with your new numbers.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>When to add weight</h2>
+      <p>Each exercise has a rep range, for example <b>10–12</b>. Start with a weight you can lift 10 times with good form. When you can do <b>12 reps on every set</b>, go up one pin on the stack next time and work back up from 10. Log your weight on each exercise card. It is saved on your phone.</p>
+    </div>
+
+    <div class="card">
+      <h2>How each rep should look</h2>
+      <ul>
+        <li><b>Control:</b> about 1 s to lift, 2–3 s to lower. No bouncing or swinging.</li>
+        <li><b>Breathe:</b> out as you push or pull, in as you return. Never hold your breath.</li>
+        <li><b>Full range:</b> move as far as is comfortable without pain.</li>
+        <li><b>Rest:</b> 2 min after leg press, 90 s after big moves, 60 s after small ones.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Losing fat while building muscle</h2>
+      <ul>
+        <li><b>Eat a little less, not a lot less:</b> a deficit of about 300–500 kcal a day keeps your energy up for training.</li>
+        <li><b>Protein at every meal:</b> around 1.6 g per kg of body weight a day helps you keep and build muscle.</li>
+        <li><b>Walk:</b> daily steps burn more over a week than you might think.</li>
+        <li><b>Sleep 7–9 hours:</b> recovery and appetite both depend on it.</li>
+        <li><b>Measure the trend:</b> weekly average weight and your waist measurement tell you more than any single weigh-in.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Your gym</h2>
+      <p>Built for the machines found in most gyms, including <b>Gym Park</b> in Building 8 of The Park (V Parku 8, Prague–Chodov). Its 600 m² floor has classic strength machines, a cardio zone and a cable station. If a machine is missing or busy, use the <em>Alternative</em> listed on each exercise, or ask a trainer on site to show you the settings the first time.</p>
+    </div>
+
+    <div class="card warn">
+      <h2>Stay safe</h2>
+      <p>This plan is general information, not medical advice. If you have a heart, lung, joint or other health condition, check with your doctor before starting and keep any prescribed medication with you. Stop and get help if you feel chest pain, dizziness or unusual breathlessness.</p>
+    </div>
+    <p class="foot">Illustrations are original drawings made for this site.</p>
+  </section>
+</template>
+
+<script src="plan.js"></script>
+<script src="figures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
