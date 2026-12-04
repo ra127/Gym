@@ -27,7 +27,7 @@
         <div><b>${esc(d.rest)}</b><span>rest</span></div>
       </div>
       ${ex.img ? `<div class="block">
-        <div class="blabel">The machine</div>
+        <div class="blabel">${ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
         <div class="real">
           <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)} machine, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
           <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)} machine, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>

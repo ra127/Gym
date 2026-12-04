@@ -43,14 +43,14 @@ window.GYM_PLAN = {
           alt: 'Smith machine incline press, or a low-to-high cable fly'
         },
         {
-          id: 'lateral-raise', img: '', imgNote: '', replaces: 'Lateral raises',
+          id: 'lateral-raise', img: 'lateral-dumbbell-raises', imgNote: 'Free-weight version: dumbbell lateral raise. Same movement as the machine. Use it if the machine is busy or missing (start with 4–6 kg).', replaces: 'Lateral raises',
           primary: ['sideDelt'], secondary: ['traps'],
           name: 'Machine lateral raise', muscles: 'Side shoulders',
           sets: 3, reps: '12–15', rest: '60 s',
           setup: ['Pads on the outside of your upper arms.', 'Line your shoulder up with the machine’s pivot.'],
           how: ['Raise your arms out to the side up to shoulder height. Pause.', 'Lower slowly over 2–3 s.'],
           tip: 'Lead with your elbows and don’t shrug. Keep this one light, even in the heavy phase.',
-          alt: 'Cable lateral raise, one arm at a time'
+          alt: 'Cable lateral raise, or the dumbbell raise shown above'
         },
         {
           id: 'dip-machine', img: 'tricep-dips', imgNote: '', replaces: 'Tricep dips',
@@ -101,14 +101,14 @@ window.GYM_PLAN = {
           alt: 'Single-arm row on the row machine (if its handles move independently)'
         },
         {
-          id: 'face-pull', img: '', imgNote: '', replaces: 'Face pulls',
+          id: 'face-pull', img: 'lying-rear-lateral-raise', imgNote: 'Free-weight version: chest-down rear-delt raise with light dumbbells on an incline bench. It trains the same rear shoulders as the face pull.', replaces: 'Face pulls',
           primary: ['rearDelt'], secondary: ['midBack', 'traps'],
           name: 'Cable face pull', muscles: 'Rear shoulders · upper back',
           sets: 3, reps: '12–15', rest: '60 s',
           setup: ['Pulley at about face height with a rope.', 'Grip the rope with thumbs pointing back, step back so the weight lifts.'],
           how: ['Pull the rope towards your face, hands ending beside your ears, elbows high.', 'Return slowly with control.'],
           tip: 'A light weight and a pause at your face. This one keeps your shoulders healthy.',
-          alt: 'Reverse pec deck'
+          alt: 'Reverse pec deck, or the dumbbell rear-delt raise shown above'
         },
         {
           id: 'biceps-curl', img: 'bicep-curl-with-machine', imgNote: '', replaces: 'Barbell curls',
