@@ -7,9 +7,43 @@ const HEAVY3 = { sets: 3, reps: '4–8', rest: '2–3 min' };
 window.GYM_PLAN = {
   days: [
     {
-      id: 'push', name: 'Push', when: 'Day 1 · e.g. Monday', color: '#ea580c',
+      id: 'warmup', tab: 'Warm-up', kind: 'warmup', name: 'Warm-up', when: 'Before every session · gym or home', color: '#7c3aed',
+      focus: '5 minutes to get your joints moving and your heart rate up',
+      intro: 'Start with 1 minute of marching on the spot, swinging your arms and rolling your shoulders. Then do each move below once, slowly, with no weights. No rest between moves.',
+      unit: 'moves', time: '≈ 5 min',
+      finisher: 'Then start your session with one light set (about half your working weight) of the first exercise.',
+      exercises: [
+        { id: 'w-bridge', img: 'bridging', imgNote: '', primary: ['glutes'], secondary: ['hamstrings', 'lowerBack'],
+          name: 'Glute bridge', muscles: 'Glutes · hamstrings', sets: 1, reps: '10', rest: '—', nolog: true,
+          setup: ['Lie on your back, knees bent, feet flat and hip-width apart.'],
+          how: ['Squeeze your glutes and lift your hips until your body is straight from knees to shoulders. Hold 1 s.', 'Lower slowly.'],
+          tip: 'Wakes up the glutes so your lower back doesn’t do their job.', alt: '' },
+        { id: 'w-squat', img: 'squats-using-dumbbells', imgNote: 'Drawing shows dumbbells. For the warm-up, use no weight: arms out in front for balance.', primary: ['quads', 'glutes'], secondary: ['adductors'],
+          name: 'Bodyweight squat', muscles: 'Thighs · glutes · knees and ankles', sets: 1, reps: '10', rest: '—', nolog: true,
+          setup: ['Feet shoulder-width apart, toes slightly out.'],
+          how: ['Sit back and down as if onto a chair, as low as is comfortable.', 'Stand up, pushing through your whole foot.'],
+          tip: 'Use a chair or bench behind you to sit to if you’re unsure.', alt: '' },
+        { id: 'w-hinge', img: 'romanian-dead-lift', imgNote: 'Drawing shows a bar. For the warm-up, use no weight: hands slide down your thighs.', primary: ['hamstrings', 'glutes'], secondary: ['lowerBack'],
+          name: 'Hip hinge', muscles: 'Hamstrings · glutes · lower back', sets: 1, reps: '10', rest: '—', nolog: true,
+          setup: ['Stand tall, knees soft, hands on the front of your thighs.'],
+          how: ['Push your hips back and let your hands slide down to your knees, back flat.', 'Squeeze your glutes to stand up.'],
+          tip: 'Feel a stretch in the back of your thighs. This is the movement behind every deadlift.', alt: '' },
+        { id: 'w-lunge', img: 'rear-lunges-with-dumbbell', imgNote: 'Drawing shows dumbbells. For the warm-up, use no weight; hold a wall if needed.', primary: ['quads', 'glutes'], secondary: ['hamstrings', 'calves'],
+          name: 'Reverse lunge', muscles: 'Thighs · glutes · hips', sets: 1, reps: '5 each leg', rest: '—', nolog: true,
+          setup: ['Stand tall, feet hip-width.'],
+          how: ['Step one foot back and lower the back knee towards the floor.', 'Push through the front foot to stand up. Alternate legs.'],
+          tip: 'Small steps are fine at first.', alt: '' },
+        { id: 'w-pushup', img: 'push-ups', imgNote: 'Make it easier by putting your hands on a wall, bench or kitchen counter.', primary: ['chest'], secondary: ['frontDelt', 'triceps', 'abs'],
+          name: 'Incline push-up', muscles: 'Chest · shoulders · triceps · core', sets: 1, reps: '8', rest: '—', nolog: true,
+          setup: ['Hands a little wider than shoulders on a wall, bench or counter. Body in one straight line.'],
+          how: ['Lower your chest towards your hands.', 'Push back up.'],
+          tip: 'Warms up shoulders and elbows before any pressing.', alt: '' }
+      ]
+    },
+    {
+      id: 'push', tab: 'Push', kind: 'gym', name: 'Push', when: 'Day 1 · e.g. Monday', color: '#ea580c',
       focus: 'Chest, shoulders, triceps',
-      warmup: '5–8 min easy bike or cross-trainer, then 1 light set of the chest press.',
+      warmup: 'Do the 5-minute Warm-up tab, then 3 min easy bike and 1 light set of the chest press.',
       finisher: '15–20 min incline walk on the treadmill (incline 6–10 %, 4.5–5.5 km/h). You should be able to talk in short sentences.',
       exercises: [
         {
@@ -65,9 +99,9 @@ window.GYM_PLAN = {
       ]
     },
     {
-      id: 'pull', name: 'Pull', when: 'Day 2 · e.g. Wednesday', color: '#2563eb',
+      id: 'pull', tab: 'Pull', kind: 'gym', name: 'Pull', when: 'Day 2 · e.g. Wednesday', color: '#2563eb',
       focus: 'Back, rear shoulders, biceps',
-      warmup: '5–8 min easy rowing machine or bike, then 1 light set of the lat pulldown.',
+      warmup: 'Do the 5-minute Warm-up tab, then 3 min easy rowing machine and 1 light set of the lat pulldown.',
       finisher: '15–20 min incline walk or easy bike.',
       exercises: [
         {
@@ -101,14 +135,14 @@ window.GYM_PLAN = {
           alt: 'Single-arm row on the row machine (if its handles move independently)'
         },
         {
-          id: 'face-pull', img: 'lying-rear-lateral-raise', imgNote: 'Free-weight version: chest-down rear-delt raise with light dumbbells on an incline bench. It trains the same rear shoulders as the face pull.', replaces: 'Face pulls',
+          id: 'rear-delt-raise', free: true, img: 'lying-rear-lateral-raise', imgNote: '', replaces: 'Face pulls',
           primary: ['rearDelt'], secondary: ['midBack', 'traps'],
-          name: 'Cable face pull', muscles: 'Rear shoulders · upper back',
+          name: 'Chest-supported rear-delt raise', muscles: 'Rear shoulders · upper back',
           sets: 3, reps: '12–15', rest: '60 s',
-          setup: ['Pulley at about face height with a rope.', 'Grip the rope with thumbs pointing back, step back so the weight lifts.'],
-          how: ['Pull the rope towards your face, hands ending beside your ears, elbows high.', 'Return slowly with control.'],
-          tip: 'A light weight and a pause at your face. This one keeps your shoulders healthy.',
-          alt: 'Reverse pec deck, or the dumbbell rear-delt raise shown above'
+          setup: ['Set an adjustable bench to a low incline and lie on it chest down.', 'Hold a light dumbbell in each hand (start with 3–5 kg), arms hanging straight down.'],
+          how: ['Raise your arms out to the sides in a wide arc until they are level with your back. Squeeze your shoulder blades.', 'Lower slowly.'],
+          tip: 'Keep it light and slow. The bench stops you swinging, so all the work goes to the rear shoulders.',
+          alt: 'Reverse pec deck machine, or cable face pull with a rope'
         },
         {
           id: 'biceps-curl', img: 'bicep-curl-with-machine', imgNote: '', replaces: 'Barbell curls',
@@ -123,9 +157,9 @@ window.GYM_PLAN = {
       ]
     },
     {
-      id: 'legs', name: 'Legs', when: 'Day 3 · e.g. Friday', color: '#16a34a',
+      id: 'legs', tab: 'Legs', kind: 'gym', name: 'Legs', when: 'Day 3 · e.g. Friday', color: '#16a34a',
       focus: 'Thighs, glutes, hamstrings, calves',
-      warmup: '5–8 min easy bike, then 1 light set of the hack squat.',
+      warmup: 'Do the 5-minute Warm-up tab, then 3 min easy bike and 1 light set of the hack squat.',
       finisher: '10–15 min easy bike or walk to cool down.',
       exercises: [
         {
@@ -178,6 +212,74 @@ window.GYM_PLAN = {
           tip: 'Slow and full range beats heavy and bouncy.',
           alt: 'Seated or standing calf raise machine'
         }
+      ]
+    },
+    {
+      id: 'kb-a', tab: 'KB 1', kind: 'kb', name: 'Kettlebell 1', when: 'Home · e.g. Tuesday', color: '#0f766e',
+      focus: 'Squat and press · whole body in about 20 minutes',
+      intro: 'Do the Warm-up tab first. Then go through all five moves in a row (a circuit), rest 60–90 s, and repeat for 3 rounds. Stop each set with 2–3 reps left in the tank.',
+      unit: 'moves', time: '≈ 20–25 min', rounds: true,
+      finisher: 'Finish with a 10–20 min walk if you have time.',
+      exercises: [
+        { id: 'kb-sumo-squat', img: 'pile-squat-with-dumbbell', imgNote: 'Drawing shows a dumbbell. Hold the kettlebell by its handle the same way.', primary: ['quads', 'glutes', 'adductors'], secondary: ['hamstrings'],
+          name: 'Kettlebell sumo squat', muscles: 'Thighs · glutes · inner thighs', sets: 3, reps: '10', rest: 'circuit',
+          setup: ['Feet wider than shoulders, toes turned out. Hold the kettlebell by the handle with both hands, arms hanging.'],
+          how: ['Sit straight down between your heels, chest up, until the bell nearly touches the floor.', 'Stand up and squeeze your glutes.'],
+          tip: 'Knees follow the direction of your toes.', alt: 'Goblet squat: hold the bell at your chest' },
+        { id: 'kb-deadlift', img: 'dumbbell-dead-lifts', imgNote: 'Drawing shows two dumbbells. With a kettlebell, place it between your feet and hold the handle with both hands.', primary: ['glutes', 'hamstrings'], secondary: ['lowerBack', 'quads', 'forearms'],
+          name: 'Kettlebell deadlift', muscles: 'Glutes · hamstrings · back', sets: 3, reps: '10', rest: 'circuit',
+          setup: ['Kettlebell on the floor between your feet, feet hip-width.'],
+          how: ['Hinge at the hips with a flat back and grab the handle.', 'Push the floor away and stand tall. Lower it back down the same way.'],
+          tip: 'Master this before ever trying kettlebell swings.', alt: '' },
+        { id: 'kb-press', img: 'one-arm-dumbbell-shoulder-press', imgNote: 'Drawing shows a dumbbell. With a kettlebell, the bell rests on the back of your forearm.', primary: ['frontDelt', 'sideDelt'], secondary: ['triceps', 'abs'],
+          name: 'One-arm kettlebell press', muscles: 'Shoulders · triceps · core', sets: 3, reps: '6–8 each arm', rest: 'circuit',
+          setup: ['Hold the bell at your shoulder, elbow tucked in, standing tall.'],
+          how: ['Press it straight up until your arm is straight.', 'Lower it back to your shoulder with control.'],
+          tip: 'Squeeze your glutes and stomach so you don’t lean back. Use a lighter bell if needed.', alt: 'Do it seated on a chair' },
+        { id: 'kb-lunge', img: 'rear-lunges-with-dumbbell', imgNote: 'Start with body weight. Later hold the kettlebell at your chest.', primary: ['quads', 'glutes'], secondary: ['hamstrings', 'calves'],
+          name: 'Reverse lunge', muscles: 'Thighs · glutes · balance', sets: 3, reps: '6 each leg', rest: 'circuit',
+          setup: ['Stand tall. Hold a wall or chair for balance if you need to.'],
+          how: ['Step back and lower your back knee towards the floor.', 'Push through the front foot to stand. Alternate legs.'],
+          tip: 'Keep your front knee over your foot.', alt: 'Step-ups onto a low step' },
+        { id: 'kb-side-plank', img: 'side-plank', imgNote: '', primary: ['obliques', 'abs'], secondary: ['glutes', 'sideDelt'],
+          name: 'Side plank', muscles: 'Core (sides) · shoulders', sets: 3, reps: '20–30 s each side', rest: 'circuit',
+          setup: ['Lie on your side, elbow under your shoulder.'],
+          how: ['Lift your hips so your body is in a straight line.', 'Hold, breathing normally. Switch sides.'],
+          tip: 'Too hard? Keep your bottom knee on the floor.', alt: 'Front plank on elbows' }
+      ]
+    },
+    {
+      id: 'kb-b', tab: 'KB 2', kind: 'kb', name: 'Kettlebell 2', when: 'Home · e.g. Saturday', color: '#0e7490',
+      focus: 'Hinge and row · whole body in about 20 minutes',
+      intro: 'Do the Warm-up tab first. Then go through all five moves in a row, rest 60–90 s, and repeat for 3 rounds. Stop each set with 2–3 reps left in the tank.',
+      unit: 'moves', time: '≈ 20–25 min', rounds: true,
+      finisher: 'Finish with a 10–20 min walk if you have time.',
+      exercises: [
+        { id: 'kb-rdl', img: 'romanian-dead-lift', imgNote: 'Drawing shows a bar. With a kettlebell, hold the handle with both hands in front of your thighs.', primary: ['hamstrings', 'glutes'], secondary: ['lowerBack', 'forearms'],
+          name: 'Kettlebell Romanian deadlift', muscles: 'Hamstrings · glutes · lower back', sets: 3, reps: '10', rest: 'circuit',
+          setup: ['Stand holding the bell in front of your thighs, knees soft.'],
+          how: ['Push your hips back and slide the bell down your legs to just below your knees, back flat.', 'Squeeze your glutes to stand tall.'],
+          tip: 'The bell stays close to your legs the whole time.', alt: '' },
+        { id: 'kb-row', img: 'rear-deltoid-row-dumbbell', imgNote: 'Drawing shows a dumbbell and a bench. At home, use a chair or the sofa for support.', primary: ['lats', 'midBack'], secondary: ['biceps', 'rearDelt'],
+          name: 'One-arm kettlebell row', muscles: 'Back · biceps', sets: 3, reps: '10 each arm', rest: 'circuit',
+          setup: ['One hand and knee on a chair or bench, back flat, bell in the other hand.'],
+          how: ['Pull the bell to your hip, elbow close to your body.', 'Lower it slowly until your arm is straight.'],
+          tip: 'Don’t twist your body to lift it.', alt: '' },
+        { id: 'kb-floor-press', img: 'one-arm-barbell-floor-press', imgNote: 'Drawing shows a bar. With a kettlebell, hold it by the handle, bell resting on the back of your forearm.', primary: ['chest', 'triceps'], secondary: ['frontDelt'],
+          name: 'One-arm kettlebell floor press', muscles: 'Chest · triceps · shoulders', sets: 3, reps: '8–10 each arm', rest: 'circuit',
+          setup: ['Lie on your back, knees bent, upper arm on the floor, bell over your chest.'],
+          how: ['Press the bell straight up until your arm is straight.', 'Lower until your elbow touches the floor.'],
+          tip: 'The floor protects your shoulder by limiting how low you go.', alt: 'Push-ups on a bench or counter' },
+        { id: 'kb-bridge', img: 'bridging', imgNote: 'Start with body weight. Later rest the kettlebell on your hips and hold it there.', primary: ['glutes'], secondary: ['hamstrings'],
+          name: 'Glute bridge', muscles: 'Glutes · hamstrings', sets: 3, reps: '12–15', rest: 'circuit',
+          setup: ['Lie on your back, knees bent, feet flat.'],
+          how: ['Squeeze your glutes and lift your hips. Hold 1–2 s at the top.', 'Lower slowly.'],
+          tip: 'Push through your heels.', alt: 'Single-leg bridge when it gets easy' },
+        { id: 'kb-reverse-crunch', img: 'bent-knee-hip-raise', imgNote: '', primary: ['abs'], secondary: ['obliques'],
+          name: 'Reverse crunch', muscles: 'Lower abs', sets: 3, reps: '10', rest: 'circuit',
+          setup: ['Lie on your back, hands by your sides, knees bent and lifted.'],
+          how: ['Curl your hips off the floor, bringing your knees towards your chest.', 'Lower slowly without your feet crashing down.'],
+          tip: 'Slow beats fast here.', alt: 'Dead bug' }
       ]
     }
   ]

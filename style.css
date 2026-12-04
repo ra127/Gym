@@ -122,3 +122,8 @@ i.p { background: #dc2626; } i.s { background: #fb923c; } i.mv { background: #08
 .phase-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 12px; background: rgba(0,0,0,.18); padding: 4px; border-radius: 12px; }
 .phase-toggle button { border: 0; border-radius: 9px; padding: 9px 4px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: #fff; min-height: 40px; }
 .phase-toggle button.on { background: #fff; color: var(--ink); }
+.tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex: 0 0 auto; padding-left: 14px; padding-right: 14px; min-width: 64px; }
+.week .kb { background: #0f766e; color: #fff; }
+.step a { font-weight: 600; color: var(--accent); }

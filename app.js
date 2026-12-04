@@ -20,17 +20,17 @@
     <article class="card ex" id="ex-${ex.id}">
       <h3><span class="num">${i + 1}</span>${esc(ex.name)}</h3>
       <div class="muscles">${esc(ex.muscles)}</div>
-      ${ex.replaces ? `<div class="repl">Machine version of: <b>${esc(ex.replaces)}</b></div>` : ''}
+      ${ex.replaces ? `<div class="repl">${ex.free ? 'Replaces' : 'Machine version of'}: <b>${esc(ex.replaces)}</b></div>` : ''}
       <div class="dose">
-        <div><b>${d.sets}</b><span>sets</span></div>
-        <div><b>${esc(d.reps)}</b><span>reps</span></div>
-        <div><b>${esc(d.rest)}</b><span>rest</span></div>
+        <div><b>${d.sets}</b><span>${day.rounds ? 'rounds' : d.sets === 1 ? 'set' : 'sets'}</span></div>
+        <div><b>${esc(d.reps)}</b><span>${/s each|s$/.test(d.reps) && /\d s/.test(d.reps) ? 'hold' : 'reps'}</span></div>
+        <div><b>${esc(d.rest === 'circuit' ? 'next move' : d.rest)}</b><span>${d.rest === 'circuit' ? 'then' : 'rest'}</span></div>
       </div>
       ${ex.img ? `<div class="block">
-        <div class="blabel">${ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
+        <div class="blabel">${day.kind !== 'gym' ? 'How it looks' : ex.free ? 'How it looks (free weights)' : ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
         <div class="real">
-          <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)} machine, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
-          <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)} machine, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>
+          <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)}, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
+          <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)}, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>
         </div>
         ${ex.imgNote ? `<p class="legend">${esc(ex.imgNote)}</p>` : ''}
       </div>` : ''}
@@ -50,11 +50,11 @@
       <h4>Do it</h4>
       <ol>${ex.how.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <div class="tip">💡 ${esc(ex.tip)}</div>
-      <div class="alt"><b>Busy or missing?</b> ${esc(ex.alt)}</div>
-      <div class="log" data-log="${ex.id}">
+      ${ex.alt ? `<div class="alt"><b>${day.kind === 'gym' ? 'Busy or missing?' : 'Other option:'}</b> ${esc(ex.alt)}</div>` : ''}
+      ${ex.nolog ? '' : `<div class="log" data-log="${ex.id}">
         <label>Weight <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg" value="${saved.kg ?? ''}"> kg</label>
         <div class="sets">${setBtns}</div>
-      </div>
+      </div>`}
     </article>`;
   }
 
@@ -62,23 +62,31 @@
     document.documentElement.style.setProperty('--accent', day.color);
     const total = day.exercises.reduce((n, e) => n + dose(e).sets, 0);
     const ph = getPhase();
+    const gym = day.kind === 'gym';
+    const chips = gym
+      ? `<span class="chip">${day.exercises.length} machines</span><span class="chip">${total} sets</span><span class="chip">≈ 50–60 min</span>`
+      : `<span class="chip">${day.exercises.length} ${day.unit || 'moves'}</span>${day.rounds ? '<span class="chip">3 rounds</span>' : ''}<span class="chip">${esc(day.time || '')}</span>`;
     return `
     <section class="dayhead" style="background:${day.color}">
       <small>${esc(day.when)}</small>
-      <h2>${esc(day.name)} day</h2>
+      <h2>${esc(day.name)}${gym ? ' day' : ''}</h2>
       <p>${esc(day.focus)}</p>
-      <div class="meta"><span class="chip">${day.exercises.length} machines</span><span class="chip">${total} sets</span><span class="chip">≈ 50–60 min</span></div>
-      <div class="phase-toggle" role="group" aria-label="Training phase">
+      <div class="meta">${chips}</div>
+      ${gym ? `<div class="phase-toggle" role="group" aria-label="Training phase">
         <button type="button" data-phase="moderate" class="${ph === 'moderate' ? 'on' : ''}">Moderate · 8–12 reps</button>
         <button type="button" data-phase="heavy" class="${ph === 'heavy' ? 'on' : ''}">Heavy · 4–8 reps</button>
-      </div>
+      </div>` : ''}
     </section>
-    <div class="card step"><div class="ic">🔥</div><p><b>Warm-up</b>${esc(day.warmup)}</p></div>
+    ${day.warmup ? `<div class="card step"><div class="ic">🔥</div><p><b>Warm-up</b>${esc(day.warmup)} <a href="#warmup">Open warm-up</a></p></div>` : ''}
+    ${day.intro ? `<div class="card step"><div class="ic">📋</div><p><b>How to do it</b>${esc(day.intro)}</p></div>` : ''}
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
-    <div class="card step"><div class="ic">🚶</div><p><b>Finish</b>${esc(day.finisher)}</p></div>
-    <button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>
-    <p class="foot">Machine drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps: original. General information, not medical advice.</p>`;
+    ${day.finisher ? `<div class="card step"><div class="ic">${day.kind === 'warmup' ? '✅' : '🚶'}</div><p><b>${day.kind === 'warmup' ? 'Then' : 'Finish'}</b>${esc(day.finisher)}</p></div>` : ''}
+    ${day.exercises.some((e) => !e.nolog) ? `<button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>` : ''}
+    <p class="foot">Drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps: original. General information, not medical advice.</p>`;
   }
+
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = plan.days.map((d) => `<a href="#${d.id}" data-tab="${d.id}">${esc(d.tab || d.name)}</a>`).join('') + '<a href="#guide" data-tab="guide">Guide</a>';
 
   function route() {
     let tab = (location.hash || '').slice(1) || localStorage.getItem('gym:lastTab') || 'push';
@@ -86,6 +94,7 @@
     if (!day && tab !== 'guide') tab = 'push';
     try { localStorage.setItem('gym:lastTab', tab); } catch (e) {}
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
+    const on = tabs.querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (tab === 'guide') {
       document.documentElement.style.setProperty('--accent', '#0f172a');
       app.innerHTML = document.getElementById('guide-tpl').innerHTML;
