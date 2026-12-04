@@ -215,9 +215,9 @@ window.GYM_PLAN = {
     },
     {
       id: 'kb', tab: 'Kettlebell', kind: 'kb', name: 'Kettlebell', when: 'Home · e.g. Tuesday and Saturday', color: '#0f766e',
-      focus: 'One full-body home session built around the swing · about 20–25 minutes',
-      intro: 'Do the Warm-up tab first. Then do the 7 moves in a row (a circuit), rest 60–90 s, and repeat. Weeks 1–3: 3 rounds. Weeks 4–8: 4 rounds. After that: 5 rounds, or as many rounds as you can in 20 minutes with good form. Stop each set with 2–3 reps left in the tank.',
-      unit: 'moves', time: '≈ 20–25 min', rounds: true,
+      focus: 'One full-body home session built around the swing · about 15–20 minutes',
+      intro: 'Do the Warm-up tab first. Then do the 5 moves in a row (a circuit), rest 60–90 s, and repeat. Weeks 1–3: 3 rounds. Weeks 4–8: 4 rounds. After that: 5 rounds, or as many rounds as you can in 20 minutes with good form. Stop each set with 2–3 reps left in the tank.',
+      unit: 'moves', time: '≈ 15–20 min', rounds: true,
       finisher: 'Bell size: start with 12 kg for the deadlift, swing, squat and row. If pressing 12 kg overhead is too hard, use 8 kg for the press. Move up to 16 kg when 15 swings feel easy.',
       exercises: [
         { id: 'kb-deadlift', img: 'kb-deadlift', imgNote: "The end photo shows one hand. Use both hands on the handle.", photo: true, primary: ["glutes", "hamstrings"], secondary: ["lowerBack", "quads", "forearms"],
@@ -234,13 +234,7 @@ window.GYM_PLAN = {
           setup: ["Staggered stance, one hand on your knee or a chair, flat back, bell in the other hand."], how: ["Pull the bell to your hip, elbow close to your body.", "Lower it until your arm is straight. Do all reps, then switch."], tip: "Keep your shoulders square. Don\u2019t twist to lift it.", alt: "" },
         { id: 'kb-press', img: 'kb-press', imgNote: "", photo: true, primary: ["frontDelt", "sideDelt"], secondary: ["triceps", "abs", "traps"],
           name: "One-arm overhead press", muscles: "Shoulders \u00b7 triceps \u00b7 core", sets: 3, reps: "5 each arm", rest: 'circuit',
-          setup: ["Bell at your shoulder (the rack), resting on the back of your forearm, wrist straight."], how: ["Squeeze your glutes and stomach, then press straight up until your arm is straight.", "Lower it back to your shoulder with control. Do all reps, then switch."], tip: "If the bell is too heavy to press, use a lighter one or press it bottom-up from a half-kneeling position.", alt: "" },
-        { id: 'kb-lunge', img: 'rear-lunges-with-dumbbell', imgNote: "Drawing shows dumbbells. With a kettlebell, hold it at your chest.", photo: false, primary: ["quads", "glutes"], secondary: ["hamstrings", "calves"],
-          name: "Reverse lunge", muscles: "Thighs \u00b7 glutes \u00b7 balance", sets: 3, reps: "6 each leg", rest: 'circuit',
-          setup: ["Body weight first. Later hold the bell at your chest like the goblet squat."], how: ["Step back and lower your back knee towards the floor.", "Push through the front foot to stand. Alternate legs."], tip: "Hold a wall for balance if you need to.", alt: "Step-back to a chair: lighter on the knees" },
-        { id: 'kb-pirate', img: 'kb-pirate', imgNote: "", photo: true, primary: ["obliques", "abs"], secondary: ["frontDelt", "sideDelt"],
-          name: "Pirate ships", muscles: "Core (sides) \u00b7 shoulders", sets: 3, reps: "5 each side", rest: 'circuit',
-          setup: ["Feet wider than shoulders. Hold the bell by the horns, arms straight up overhead."], how: ["Keeping your arms straight, lower the bell in a slow arc to one side, like a ship rocking.", "Swing it back over the top and down the other side."], tip: "A fun finisher for your core. Go slow and use a light bell, or use no bell at all to start.", alt: "Around-the-world: pass the bell around your waist, hand to hand" }
+          setup: ["Bell at your shoulder (the rack), resting on the back of your forearm, wrist straight."], how: ["Squeeze your glutes and stomach, then press straight up until your arm is straight.", "Lower it back to your shoulder with control. Do all reps, then switch."], tip: "If the bell is too heavy to press, use a lighter one or press it bottom-up from a half-kneeling position.", alt: "" }
       ]
     }
   ]
