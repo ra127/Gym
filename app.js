@@ -21,14 +21,14 @@
       <h3><span class="num">${i + 1}</span>${esc(ex.name)}</h3>
       <div class="muscles">${esc(ex.muscles)}</div>
       ${ex.replaces ? `<div class="repl">${ex.free ? 'Replaces' : 'Machine version of'}: <b>${esc(ex.replaces)}</b></div>` : ''}
-      <div class="dose">
+      ${day.kind === 'warmup' ? `<div class="dose one"><div><b>${esc(d.reps)}</b><span>${/\d s\b/.test(d.reps) ? 'time' : 'reps'}</span></div></div>` : `<div class="dose">
         <div><b>${d.sets}</b><span>${day.rounds ? 'rounds' : d.sets === 1 ? 'set' : 'sets'}</span></div>
-        <div><b>${esc(d.reps)}</b><span>${/s each|s$/.test(d.reps) && /\d s/.test(d.reps) ? 'hold' : 'reps'}</span></div>
+        <div><b>${esc(d.reps)}</b><span>${/\d s\b/.test(d.reps) ? (day.kind === 'warmup' ? 'time' : 'hold') : 'reps'}</span></div>
         <div><b>${esc(d.rest === 'circuit' ? 'next move' : d.rest)}</b><span>${d.rest === 'circuit' ? 'then' : 'rest'}</span></div>
-      </div>
+      </div>`}
       ${ex.img ? `<div class="block">
         <div class="blabel">${day.kind !== 'gym' ? 'How it looks' : ex.free ? 'How it looks (free weights)' : ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
-        <div class="real">
+        <div class="real${ex.photo ? ' photo' : ''}">
           <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)}, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
           <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)}, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>
         </div>
@@ -45,8 +45,8 @@
           </ul>
         </div>
       </div>
-      <h4>Set up</h4>
-      <ol>${ex.setup.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${ex.setup.length ? `<h4>Set up</h4>
+      <ol>${ex.setup.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
       <h4>Do it</h4>
       <ol>${ex.how.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <div class="tip">💡 ${esc(ex.tip)}</div>
@@ -82,7 +82,7 @@
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
     ${day.finisher ? `<div class="card step"><div class="ic">${day.kind === 'warmup' ? '✅' : '🚶'}</div><p><b>${day.kind === 'warmup' ? 'Then' : 'Finish'}</b>${esc(day.finisher)}</p></div>` : ''}
     ${day.exercises.some((e) => !e.nolog) ? `<button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>` : ''}
-    <p class="foot">Drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps: original. General information, not medical advice.</p>`;
+    <p class="foot">Drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Warm-up photos: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> (public domain). Muscle maps: original. General information, not medical advice.</p>`;
   }
 
   const tabs = document.getElementById('tabs');
