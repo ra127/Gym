@@ -29,8 +29,8 @@
       ${ex.img ? `<div class="block">
         <div class="blabel">${day.kind !== 'gym' ? 'How it looks' : ex.free ? 'How it looks (free weights)' : ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
         <div class="real${ex.photo ? ' photo' : ''}">
-          <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)}, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
-          <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)}, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>
+          <figure${ex.single ? ' class="wide"' : ''}><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)}, ${ex.single ? esc(ex.single) : 'start'}" loading="lazy" width="220" height="220"><figcaption>${ex.single ? esc(ex.single) : 'Start'}</figcaption></figure>
+          ${ex.single ? '' : `<figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)}, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>`}
         </div>
         ${ex.imgNote ? `<p class="legend">${esc(ex.imgNote)}</p>` : ''}
       </div>` : ''}

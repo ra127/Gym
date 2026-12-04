@@ -129,3 +129,4 @@ i.p { background: #dc2626; } i.s { background: #fb923c; } i.mv { background: #08
 .step a { font-weight: 600; color: var(--accent); }
 .real.photo img { aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
 .dose.one { grid-template-columns: 1fr; }
+.real figure.wide { grid-column: 1 / -1; } .real figure.wide img { aspect-ratio: 4/3; max-width: 360px; }
