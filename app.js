@@ -1,6 +1,8 @@
 (function () {
   const plan = window.GYM_PLAN;
   const F = window.GymFigures;
+  const M = window.GymMuscles;
+  const hlOf = (ex) => ({ p: ex.primary, s: ex.secondary });
   const app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = {
@@ -22,12 +24,38 @@
         <div><b>${esc(ex.reps)}</b><span>reps</span></div>
         <div><b>${esc(ex.rest)}</b><span>rest</span></div>
       </div>
-      <div class="frames" data-ex="${ex.id}">
-        <div class="frame"><span class="lbl">Start</span>${F.svg(ex.id, 0, ex.name + ', start position')}</div>
-        <div class="frame"><span class="lbl">End</span>${F.svg(ex.id, 1, ex.name + ', end position')}</div>
+      ${ex.img ? `<div class="block">
+        <div class="blabel">The machine</div>
+        <div class="real">
+          <figure><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)} machine, start" loading="lazy" width="220" height="220"><figcaption>Start</figcaption></figure>
+          <figure><img src="img/${ex.img}-2.webp" alt="${esc(ex.name)} machine, end" loading="lazy" width="220" height="220"><figcaption>End</figcaption></figure>
+        </div>
+        ${ex.imgNote ? `<p class="legend">${esc(ex.imgNote)}</p>` : ''}
+      </div>` : ''}
+      <div class="block">
+        <div class="blabel">Muscles worked</div>
+        <div class="mwrap">
+          ${M.map(ex.primary, ex.secondary)}
+          <ul class="mlist">
+            ${ex.primary.map((k) => `<li><i class="p"></i>${esc(M.NAMES[k])}</li>`).join('')}
+            ${ex.secondary.map((k) => `<li><i class="s"></i>${esc(M.NAMES[k])}</li>`).join('')}
+            <li class="key"><i class="p"></i>main <i class="s"></i>helping</li>
+          </ul>
+        </div>
       </div>
-      <button class="play" type="button" data-play="${ex.id}">▶ Show the movement</button>
-      <p class="legend"><i></i>Orange = the part of the machine that moves</p>
+      <div class="block">
+        <div class="blabel">How it moves</div>
+        <div class="frame anim" data-anim="${ex.id}">
+          <span class="lbl phase">Ready</span>
+          ${F.svg(ex.id, 0, ex.name + ' movement', hlOf(ex))}
+          <button class="pause" type="button" aria-label="Pause">❚❚</button>
+        </div>
+        <div class="thumbs">
+          <figure>${F.svg(ex.id, 0, ex.name + ', start position', hlOf(ex))}<figcaption>Start</figcaption></figure>
+          <figure>${F.svg(ex.id, 1, ex.name + ', end position', hlOf(ex))}<figcaption>End</figcaption></figure>
+        </div>
+        <p class="legend"><i class="mv"></i>moving part of the machine <i class="p"></i>working muscle</p>
+      </div>
       <h4>Set up</h4>
       <ol>${ex.setup.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <h4>Do it</h4>
@@ -54,36 +82,51 @@
     <div class="card step"><div class="ic">🔥</div><p><b>Warm-up</b>${esc(day.warmup)}</p></div>
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
     <div class="card step"><div class="ic">🚶</div><p><b>Finish</b>${esc(day.finisher)}</p></div>
-    <button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>`;
+    <button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>
+    <p class="foot">Machine drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps and animations: original. General information, not medical advice.</p>`;
   }
 
-  // animation of one exercise in place of its two frames
-  const anims = new Map();
-  function toggleAnim(id, btn) {
-    const box = app.querySelector(`.frames[data-ex="${id}"]`);
-    if (anims.has(id)) {
-      cancelAnimationFrame(anims.get(id)); anims.delete(id);
-      box.innerHTML = `<div class="frame"><span class="lbl">Start</span>${F.svg(id, 0, 'start')}</div><div class="frame"><span class="lbl">End</span>${F.svg(id, 1, 'end')}</div>`;
-      btn.textContent = '▶ Show the movement';
-      return;
-    }
-    box.innerHTML = `<div class="frame anim"><span class="lbl">Moving</span>${F.svg(id, 0, 'movement')}</div>`;
-    const svg = box.querySelector('svg');
-    btn.textContent = '■ Show start and end';
-    const t0 = performance.now();
-    const step = (now) => {
-      // 1 s lift, 0.5 s hold, 2.5 s lower, 0.5 s hold (matches the tempo advice)
-      const c = ((now - t0) / 1000) % 4.5;
-      let t = c < 1 ? c : c < 1.5 ? 1 : c < 4 ? 1 - (c - 1.5) / 2.5 : 0;
-      t = t * t * (3 - 2 * t);
-      svg.innerHTML = F.render(id, t);
-      anims.set(id, requestAnimationFrame(step));
-    };
-    anims.set(id, requestAnimationFrame(step));
+  // GIF-style looping animation for every exercise card that is on screen
+  const visible = new Set();
+  const paused = new Set();
+  let raf = 0;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    if (visible.size && !raf) raf = requestAnimationFrame(tick);
+  }, { rootMargin: '80px' }) : null;
+  function phaseAt(c) {
+    // 1 s lift, 0.6 s squeeze, 2.5 s lower, 0.6 s pause (the tempo in the guide)
+    if (c < 1) return [c, 'Lift · 1 s'];
+    if (c < 1.6) return [1, 'Squeeze'];
+    if (c < 4.1) return [1 - (c - 1.6) / 2.5, 'Lower slowly · 2–3 s'];
+    return [0, 'Pause'];
+  }
+  function tick(now) {
+    raf = 0;
+    if (!visible.size) return;
+    const c = (now / 1000) % 4.7;
+    const [lin, label] = phaseAt(c);
+    const t = lin * lin * (3 - 2 * lin);
+    visible.forEach((el) => {
+      if (paused.has(el)) return;
+      const ex = byId[el.dataset.anim];
+      el.querySelector('svg').innerHTML = F.render(ex.id, t, hlOf(ex));
+      const ph = el.querySelector('.phase');
+      if (ph.textContent !== label) ph.textContent = label;
+    });
+    raf = requestAnimationFrame(tick);
+  }
+  const byId = {};
+  plan.days.forEach((d) => d.exercises.forEach((e) => { byId[e.id] = e; }));
+  function startAnims() {
+    if (reduce || !io) return;
+    app.querySelectorAll('[data-anim]').forEach((el) => io.observe(el));
   }
 
   function route() {
-    anims.forEach((r) => cancelAnimationFrame(r)); anims.clear();
+    if (io) io.disconnect();
+    visible.clear(); paused.clear();
     let tab = (location.hash || '').slice(1) || localStorage.getItem('gym:lastTab') || 'push';
     const day = plan.days.find((d) => d.id === tab);
     if (!day && tab !== 'guide') tab = 'push';
@@ -94,13 +137,19 @@
       app.innerHTML = document.getElementById('guide-tpl').innerHTML;
     } else {
       app.innerHTML = dayView(plan.days.find((d) => d.id === tab));
+      startAnims();
     }
     window.scrollTo(0, 0);
   }
 
   app.addEventListener('click', (e) => {
-    const play = e.target.closest('[data-play]');
-    if (play) return toggleAnim(play.dataset.play, play);
+    const pz = e.target.closest('.pause');
+    if (pz) {
+      const el = pz.closest('[data-anim]');
+      if (paused.has(el)) { paused.delete(el); pz.textContent = '❚❚'; pz.setAttribute('aria-label', 'Pause'); }
+      else { paused.add(el); pz.textContent = '▶'; pz.setAttribute('aria-label', 'Play'); }
+      return;
+    }
     const setBtn = e.target.closest('.sets button');
     if (setBtn) {
       const id = setBtn.closest('[data-log]').dataset.log;

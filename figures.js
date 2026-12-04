@@ -5,7 +5,7 @@
   const L = { torso: 52, neck: 8, head: 10, ua: 30, fa: 28, th: 42, sh: 40, ft: 13 };
   const C = {
     body: '#1e293b', far: '#94a3b8', skin: '#1e293b',
-    mach: '#cbd5e1', machDark: '#64748b', move: '#f97316', pad: '#475569', ground: '#e2e8f0'
+    mach: '#cbd5e1', machDark: '#64748b', move: '#0891b2', pad: '#475569', ground: '#e2e8f0'
   };
   const rad = (a) => (a * Math.PI) / 180;
   const add = (p, len, ang) => [p[0] + len * Math.cos(rad(ang)), p[1] + len * Math.sin(rad(ang))];
@@ -305,6 +305,52 @@
     }
   };
 
+
+  // ---------- working-muscle highlights on the figure ----------
+  const HCOL = { p: '#ef4444', s: '#fb923c' };
+  const pt = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const angOf = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  const norm = (d) => ((d + 540) % 360) - 180;
+  function seg(a, b, k1, k2, offAng, off, w, col) {
+    return line(add(pt(a, b, k1), off, offAng), add(pt(a, b, k2), off, offAng), w, col, 'opacity="0.95"');
+  }
+  function sideHL(J, p, keys, col) {
+    let s = '';
+    const T = p.T, ua = angOf(J.sh, J.el), fa = angOf(J.el, J.hand);
+    const d = norm(fa - ua), sign = d > 1 ? 1 : -1;
+    const th = angOf(J.hip, J.knee), sh = angOf(J.knee, J.ank);
+    const has = (...k) => k.some((x) => keys.includes(x));
+    if (has('chest')) s += seg(J.hip, J.sh, 0.6, 0.9, T + 90, 5, 9, col);
+    if (has('abs', 'obliques')) s += seg(J.hip, J.sh, 0.12, 0.52, T + 90, 5, 8, col);
+    if (has('lats')) s += seg(J.hip, J.sh, 0.4, 0.85, T - 90, 5, 9, col);
+    if (has('midBack', 'traps')) s += seg(J.hip, J.sh, 0.72, 0.98, T - 90, 4.5, 8, col);
+    if (has('lowerBack')) s += seg(J.hip, J.sh, 0.08, 0.42, T - 90, 5, 8, col);
+    if (has('glutes')) s += circ(add(J.hip, 5, T - 90), 7, col, 'opacity="0.95"');
+    if (has('frontDelt', 'sideDelt', 'rearDelt')) s += circ(J.sh, 6.5, col, 'opacity="0.95"');
+    if (has('biceps')) s += seg(J.sh, J.el, 0.25, 0.8, ua + 90 * sign, 2.5, 6, col);
+    if (has('triceps')) s += seg(J.sh, J.el, 0.25, 0.85, ua - 90 * sign, 2.5, 6, col);
+    if (has('forearms')) s += seg(J.el, J.hand, 0.15, 0.7, fa, 0, 5, col);
+    if (has('quads')) s += seg(J.hip, J.knee, 0.15, 0.85, th - 90, 3.5, 8, col);
+    if (has('hamstrings')) s += seg(J.hip, J.knee, 0.2, 0.85, th + 90, 3.5, 8, col);
+    if (has('calves')) s += seg(J.knee, J.ank, 0.12, 0.6, sh + 90, 3, 7, col);
+    return s;
+  }
+  function frontHL(J, keys, col, back) {
+    let s = '';
+    const has = (...k) => k.some((x) => keys.includes(x));
+    const cx = J.cx, y = J.shY;
+    for (const d of [-1, 1]) {
+      if (!back && has('chest')) s += `<ellipse cx="${cx + d * 9}" cy="${y + 9}" rx="8" ry="6" fill="${col}"/>`;
+      if (back && has('midBack', 'traps')) s += `<ellipse cx="${cx + d * 8}" cy="${y + 8}" rx="6" ry="9" fill="${col}"/>`;
+      if (has('frontDelt', 'sideDelt', 'rearDelt')) s += circ([cx + d * 19, y], 7, col);
+    }
+    for (const k of ['L', 'R']) {
+      const a = J[k];
+      if (has('triceps', 'biceps')) s += line(pt(a.sh, a.el, 0.25), pt(a.sh, a.el, 0.85), 6, col);
+    }
+    return s;
+  }
+
   // ---------- render ----------
   function interp(a, b, t) {
     const o = {};
@@ -317,18 +363,26 @@
     return o;
   }
 
-  function render(id, t) {
+  function render(id, t, hl) {
     const ex = E[id];
     if (!ex) return '';
     const p = interp(ex.start, ex.end, t);
     let J, fig;
     if (ex.view === 'front') { J = frontJoints(p); fig = drawFront(J, ex.backView); }
     else { J = sideJoints(p); J._sh = p.sh; J._T = p.T; fig = drawSide(J); }
-    return ground() + ex.back(J, t) + fig + ex.front(J, t);
+    let h = '';
+    if (hl) {
+      for (const lv of ['s', 'p']) {
+        const keys = hl[lv] || [];
+        if (!keys.length) continue;
+        h += ex.view === 'front' ? frontHL(J, keys, HCOL[lv], ex.backView) : sideHL(J, p, keys, HCOL[lv]);
+      }
+    }
+    return ground() + ex.back(J, t) + fig + h + ex.front(J, t);
   }
 
-  function svg(id, t, label) {
-    return `<svg viewBox="0 0 240 210" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${render(id, t)}</svg>`;
+  function svg(id, t, label, hl) {
+    return `<svg viewBox="0 0 240 210" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${render(id, t, hl)}</svg>`;
   }
 
   window.GymFigures = { render, svg, has: (id) => !!E[id] };
