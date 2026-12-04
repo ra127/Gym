@@ -8,19 +8,23 @@
     set(k, v) { try { localStorage.setItem('gym:' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
+  const getPhase = () => { try { return localStorage.getItem('gym:phase') || 'moderate'; } catch (e) { return 'moderate'; } };
+  const dose = (ex) => (getPhase() === 'heavy' && ex.heavy) ? ex.heavy : ex;
   function exCard(ex, i, day) {
+    const d = dose(ex);
     const saved = store.get(ex.id);
     const done = saved.done || [];
-    const setBtns = Array.from({ length: ex.sets }, (_, s) =>
+    const setBtns = Array.from({ length: d.sets }, (_, s) =>
       `<button type="button" data-set="${s}" class="${done[s] ? 'done' : ''}" aria-label="Set ${s + 1} done">${s + 1}</button>`).join('');
     return `
     <article class="card ex" id="ex-${ex.id}">
       <h3><span class="num">${i + 1}</span>${esc(ex.name)}</h3>
       <div class="muscles">${esc(ex.muscles)}</div>
+      ${ex.replaces ? `<div class="repl">Machine version of: <b>${esc(ex.replaces)}</b></div>` : ''}
       <div class="dose">
-        <div><b>${ex.sets}</b><span>sets</span></div>
-        <div><b>${esc(ex.reps)}</b><span>reps</span></div>
-        <div><b>${esc(ex.rest)}</b><span>rest</span></div>
+        <div><b>${d.sets}</b><span>sets</span></div>
+        <div><b>${esc(d.reps)}</b><span>reps</span></div>
+        <div><b>${esc(d.rest)}</b><span>rest</span></div>
       </div>
       ${ex.img ? `<div class="block">
         <div class="blabel">The machine</div>
@@ -56,13 +60,18 @@
 
   function dayView(day) {
     document.documentElement.style.setProperty('--accent', day.color);
-    const total = day.exercises.reduce((n, e) => n + e.sets, 0);
+    const total = day.exercises.reduce((n, e) => n + dose(e).sets, 0);
+    const ph = getPhase();
     return `
     <section class="dayhead" style="background:${day.color}">
       <small>${esc(day.when)}</small>
       <h2>${esc(day.name)} day</h2>
       <p>${esc(day.focus)}</p>
       <div class="meta"><span class="chip">${day.exercises.length} machines</span><span class="chip">${total} sets</span><span class="chip">≈ 50–60 min</span></div>
+      <div class="phase-toggle" role="group" aria-label="Training phase">
+        <button type="button" data-phase="moderate" class="${ph === 'moderate' ? 'on' : ''}">Moderate · 8–12 reps</button>
+        <button type="button" data-phase="heavy" class="${ph === 'heavy' ? 'on' : ''}">Heavy · 4–8 reps</button>
+      </div>
     </section>
     <div class="card step"><div class="ic">🔥</div><p><b>Warm-up</b>${esc(day.warmup)}</p></div>
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
@@ -94,6 +103,12 @@
       const s = +setBtn.dataset.set; v.done[s] = !v.done[s];
       setBtn.classList.toggle('done', v.done[s]);
       store.set(id, v);
+      return;
+    }
+    const phb = e.target.closest('[data-phase]');
+    if (phb) {
+      try { localStorage.setItem('gym:phase', phb.dataset.phase); } catch (err) {}
+      const y = window.scrollY; route(); window.scrollTo(0, y);
       return;
     }
     const reset = e.target.closest('[data-reset]');
