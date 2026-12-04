@@ -1,8 +1,6 @@
 (function () {
   const plan = window.GYM_PLAN;
-  const F = window.GymFigures;
   const M = window.GymMuscles;
-  const hlOf = (ex) => ({ p: ex.primary, s: ex.secondary });
   const app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = {
@@ -43,19 +41,6 @@
           </ul>
         </div>
       </div>
-      <div class="block">
-        <div class="blabel">How it moves</div>
-        <div class="frame anim" data-anim="${ex.id}">
-          <span class="lbl phase">Ready</span>
-          ${F.svg(ex.id, 0, ex.name + ' movement', hlOf(ex))}
-          <button class="pause" type="button" aria-label="Pause">❚❚</button>
-        </div>
-        <div class="thumbs">
-          <figure>${F.svg(ex.id, 0, ex.name + ', start position', hlOf(ex))}<figcaption>Start</figcaption></figure>
-          <figure>${F.svg(ex.id, 1, ex.name + ', end position', hlOf(ex))}<figcaption>End</figcaption></figure>
-        </div>
-        <p class="legend"><i class="mv"></i>moving part of the machine <i class="p"></i>working muscle</p>
-      </div>
       <h4>Set up</h4>
       <ol>${ex.setup.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <h4>Do it</h4>
@@ -83,50 +68,10 @@
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
     <div class="card step"><div class="ic">🚶</div><p><b>Finish</b>${esc(day.finisher)}</p></div>
     <button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>
-    <p class="foot">Machine drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps and animations: original. General information, not medical advice.</p>`;
-  }
-
-  // GIF-style looping animation for every exercise card that is on screen
-  const visible = new Set();
-  const paused = new Set();
-  let raf = 0;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
-    entries.forEach((e) => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
-    if (visible.size && !raf) raf = requestAnimationFrame(tick);
-  }, { rootMargin: '80px' }) : null;
-  function phaseAt(c) {
-    // 1 s lift, 0.6 s squeeze, 2.5 s lower, 0.6 s pause (the tempo in the guide)
-    if (c < 1) return [c, 'Lift · 1 s'];
-    if (c < 1.6) return [1, 'Squeeze'];
-    if (c < 4.1) return [1 - (c - 1.6) / 2.5, 'Lower slowly · 2–3 s'];
-    return [0, 'Pause'];
-  }
-  function tick(now) {
-    raf = 0;
-    if (!visible.size) return;
-    const c = (now / 1000) % 4.7;
-    const [lin, label] = phaseAt(c);
-    const t = lin * lin * (3 - 2 * lin);
-    visible.forEach((el) => {
-      if (paused.has(el)) return;
-      const ex = byId[el.dataset.anim];
-      el.querySelector('svg').innerHTML = F.render(ex.id, t, hlOf(ex));
-      const ph = el.querySelector('.phase');
-      if (ph.textContent !== label) ph.textContent = label;
-    });
-    raf = requestAnimationFrame(tick);
-  }
-  const byId = {};
-  plan.days.forEach((d) => d.exercises.forEach((e) => { byId[e.id] = e; }));
-  function startAnims() {
-    if (reduce || !io) return;
-    app.querySelectorAll('[data-anim]').forEach((el) => io.observe(el));
+    <p class="foot">Machine drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Muscle maps: original. General information, not medical advice.</p>`;
   }
 
   function route() {
-    if (io) io.disconnect();
-    visible.clear(); paused.clear();
     let tab = (location.hash || '').slice(1) || localStorage.getItem('gym:lastTab') || 'push';
     const day = plan.days.find((d) => d.id === tab);
     if (!day && tab !== 'guide') tab = 'push';
@@ -137,19 +82,11 @@
       app.innerHTML = document.getElementById('guide-tpl').innerHTML;
     } else {
       app.innerHTML = dayView(plan.days.find((d) => d.id === tab));
-      startAnims();
     }
     window.scrollTo(0, 0);
   }
 
   app.addEventListener('click', (e) => {
-    const pz = e.target.closest('.pause');
-    if (pz) {
-      const el = pz.closest('[data-anim]');
-      if (paused.has(el)) { paused.delete(el); pz.textContent = '❚❚'; pz.setAttribute('aria-label', 'Pause'); }
-      else { paused.add(el); pz.textContent = '▶'; pz.setAttribute('aria-label', 'Play'); }
-      return;
-    }
     const setBtn = e.target.closest('.sets button');
     if (setBtn) {
       const id = setBtn.closest('[data-log]').dataset.log;
