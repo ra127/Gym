@@ -13,13 +13,13 @@ window.GYM_PLAN = {
       unit: 'moves', time: '≈ 5 min',
       finisher: 'Potentiate: start your session with one light set (about half your working weight) of the first exercise. For the kettlebell, that is 5 easy deadlifts.',
       exercises: [
-        { id: 'w-arm-circles', img: 'wu-arm-circles', imgNote: '', photo: true, primary: ["sideDelt", "frontDelt"], secondary: ["traps"],
+        { id: 'w-arm-circles', m3d: 'arm-circles-front-back', img: 'wu-arm-circles', imgNote: '', photo: true, primary: ["sideDelt", "frontDelt"], secondary: ["traps"],
           name: "Arm circles", muscles: "Shoulders", sets: 1, reps: "10 each way", rest: '—', nolog: true,
           setup: [], how: ["Stand tall, arms straight out to the sides at shoulder height.", "Make circles, small at first and then bigger. After 10, reverse direction."], tip: "Gets the shoulders ready for pressing and pulling.", alt: '' },
-        { id: 'w-hip-circles', img: 'wu-hip-circles', imgNote: '', photo: true, primary: ["glutes", "adductors"], secondary: ["abs"],
+        { id: 'w-hip-circles', m3d: 'hip-circles', img: 'wu-hip-circles', imgNote: '', photo: true, primary: ["glutes", "adductors"], secondary: ["abs"],
           name: "Standing hip circles", muscles: "Hips \u00b7 glutes", sets: 1, reps: "5 each way, per leg", rest: '—', nolog: true,
           setup: [], how: ["Stand next to a wall and touch it lightly for balance. Lift one knee to hip height.", "Draw a big circle with the knee: out, around and down. Then the other way. Switch legs."], tip: "Loosens the hips for squats, leg press and swings.", alt: '' },
-        { id: 'w-leg-swing-front', img: 'wu-leg-swing-front', imgNote: '', photo: true, primary: ["hamstrings", "glutes"], secondary: ["quads", "abs"],
+        { id: 'w-leg-swing-front', m3d: 'leg-swings-front-to-back', img: 'wu-leg-swing-front', imgNote: '', photo: true, primary: ["hamstrings", "glutes"], secondary: ["quads", "abs"],
           name: "Leg swings (front to back)", muscles: "Hamstrings \u00b7 hip flexors \u00b7 glutes", sets: 1, reps: "10 per leg", rest: '—', nolog: true,
           setup: [], how: ["Stand side-on to a wall with one hand on it.", "Swing the outside leg forwards and backwards like a pendulum, a little higher each time. Switch legs."], tip: "Stay tall and relaxed. Let the swing grow on its own; don\u2019t kick hard.", alt: '' },
         { id: 'w-leg-swing-side', img: 'wu-leg-swing-side', imgNote: '', photo: true, primary: ["adductors", "glutes"], secondary: ["abs"],
@@ -28,13 +28,13 @@ window.GYM_PLAN = {
         { id: 'w-knee-circles', img: 'wu-knee-circles', imgNote: '', photo: true, primary: ["quads"], secondary: ["calves"],
           name: "Knee circles", muscles: "Knees \u00b7 ankles", sets: 1, reps: "10 each way", rest: '—', nolog: true,
           setup: [], how: ["Feet together, knees slightly bent, hands just above your knees.", "Make slow circles with both knees together, then reverse."], tip: "Gentle and small. Stop if anything pinches.", alt: '' },
-        { id: 'w-squat', img: 'wu-squat', imgNote: '', photo: true, primary: ["quads", "glutes"], secondary: ["adductors", "hamstrings"],
+        { id: 'w-squat', m3d: 'bodyweight-squat', img: 'wu-squat', imgNote: '', photo: true, primary: ["quads", "glutes"], secondary: ["adductors", "hamstrings"],
           name: "Bodyweight squat", muscles: "Thighs \u00b7 glutes", sets: 1, reps: "10", rest: '—', nolog: true,
           setup: [], how: ["Feet shoulder-width, hands behind your head or arms out in front.", "Sit back and down as far as is comfortable, then stand up tall."], tip: "Only as low as feels easy. Depth comes with time.", alt: '' },
         { id: 'w-reach', img: 'wu-toe-touch', imgNote: '', photo: true, primary: ["hamstrings"], secondary: ["lowerBack", "glutes"],
           name: "Toe-touch reach", muscles: "Hamstrings \u00b7 lower back", sets: 1, reps: "8 slow", rest: '—', nolog: true,
           setup: [], how: ["Stand tall with soft knees.", "Slowly reach down your legs as far as is comfortable, then roll back up."], tip: "Bend your knees as much as you need. Touching your toes isn\u2019t the goal.", alt: '' },
-        { id: 'w-walking-lunge', img: 'wu-walking-lunge', imgNote: '', photo: true, primary: ["quads", "glutes"], secondary: ["hamstrings", "calves"],
+        { id: 'w-walking-lunge', m3d: 'walking-lunge', img: 'wu-walking-lunge', imgNote: '', photo: true, primary: ["quads", "glutes"], secondary: ["hamstrings", "calves"],
           name: "Walking lunge", muscles: "Thighs \u00b7 glutes \u00b7 balance", sets: 1, reps: "5 per leg", rest: '—', nolog: true,
           setup: [], how: ["Stand tall, hands on your hips.", "Take a long step forward and lower your back knee towards the floor. Push up and step through into the next lunge."], tip: "Short steps and a shallow dip are fine. Use a wall for balance.", alt: '' }
       ]
@@ -46,7 +46,7 @@ window.GYM_PLAN = {
       finisher: '15–20 min incline walk on the treadmill (incline 6–10 %, 4.5–5.5 km/h). You should be able to talk in short sentences.',
       exercises: [
         {
-          id: 'chest-press', img: 'machine-bench-press', imgNote: '', replaces: 'Bench press',
+          id: 'chest-press', m3d: 'machine-chest-press', img: 'machine-bench-press', imgNote: '', replaces: 'Bench press',
           primary: ['chest'], secondary: ['frontDelt', 'triceps'],
           name: 'Seated chest press', muscles: 'Chest · front shoulders · triceps',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY,
@@ -56,7 +56,7 @@ window.GYM_PLAN = {
           alt: 'Smith machine bench press'
         },
         {
-          id: 'shoulder-press', img: 'seated-shoulder-press-machine', imgNote: '', replaces: 'Overhead press',
+          id: 'shoulder-press', m3d: 'selectorized-overhead-press-machine', img: 'seated-shoulder-press-machine', imgNote: '', replaces: 'Overhead press',
           primary: ['frontDelt', 'sideDelt'], secondary: ['triceps', 'traps'],
           name: 'Machine shoulder press', muscles: 'Shoulders · triceps',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY3,
@@ -66,7 +66,7 @@ window.GYM_PLAN = {
           alt: 'Smith machine seated press'
         },
         {
-          id: 'incline-press', img: 'incline-chest-press', imgNote: '', replaces: 'Incline dumbbell press',
+          id: 'incline-press', m3d: 'incline-machine-chest-press', img: 'incline-chest-press', imgNote: '', replaces: 'Incline dumbbell press',
           primary: ['chest'], secondary: ['frontDelt', 'triceps'],
           name: 'Incline chest press machine', muscles: 'Upper chest · front shoulders · triceps',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY3,
@@ -76,7 +76,7 @@ window.GYM_PLAN = {
           alt: 'Smith machine incline press, or a low-to-high cable fly'
         },
         {
-          id: 'lateral-raise', img: 'lateral-dumbbell-raises', imgNote: 'Free-weight version: dumbbell lateral raise. Same movement as the machine. Use it if the machine is busy or missing (start with 4–6 kg).', replaces: 'Lateral raises',
+          id: 'lateral-raise', m3d: 'machine-lateral-raise', img: 'lateral-dumbbell-raises', imgNote: 'Free-weight version: dumbbell lateral raise. Same movement as the machine. Use it if the machine is busy or missing (start with 4–6 kg).', replaces: 'Lateral raises',
           primary: ['sideDelt'], secondary: ['traps'],
           name: 'Machine lateral raise', muscles: 'Side shoulders',
           sets: 3, reps: '12–15', rest: '60 s',
@@ -86,7 +86,7 @@ window.GYM_PLAN = {
           alt: 'Cable lateral raise, or the dumbbell raise shown above'
         },
         {
-          id: 'dip-machine', img: 'tricep-dips', imgNote: '', replaces: 'Tricep dips',
+          id: 'dip-machine', m3d: 'machine-dips', img: 'tricep-dips', imgNote: '', replaces: 'Tricep dips',
           primary: ['triceps'], secondary: ['chest', 'frontDelt'],
           name: 'Seated dip machine', muscles: 'Triceps · lower chest',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY3,
@@ -104,7 +104,7 @@ window.GYM_PLAN = {
       finisher: '15–20 min incline walk or easy bike.',
       exercises: [
         {
-          id: 'lat-pulldown', img: 'wide-grip-lat-pull-down', imgNote: '', replaces: 'Pull-ups',
+          id: 'lat-pulldown', m3d: 'lat-pulldown', img: 'wide-grip-lat-pull-down', imgNote: '', replaces: 'Pull-ups',
           primary: ['lats'], secondary: ['biceps', 'midBack', 'rearDelt'],
           name: 'Lat pulldown', muscles: 'Back (lats) · biceps',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY,
@@ -114,7 +114,7 @@ window.GYM_PLAN = {
           alt: 'Assisted pull-up machine (a step towards real pull-ups)'
         },
         {
-          id: 'seated-row', img: 'seated-cable-rows', imgNote: 'Shown on the cable row. The row machine with a chest pad works the same way.', replaces: 'Bent-over rows',
+          id: 'seated-row', m3d: 'machine-seated-cable-row', img: 'seated-cable-rows', imgNote: 'Shown on the cable row. The row machine with a chest pad works the same way.', replaces: 'Bent-over rows',
           primary: ['midBack', 'lats'], secondary: ['rearDelt', 'biceps', 'traps'],
           name: 'Seated row (machine)', muscles: 'Upper back · lats · biceps',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY,
@@ -124,7 +124,7 @@ window.GYM_PLAN = {
           alt: 'Seated cable row with a V-handle, or T-bar row machine'
         },
         {
-          id: 'one-arm-row', img: 'seated-cable-rows', imgNote: 'Same set-up as the cable row, but holding one handle with one hand.', replaces: 'Single-arm dumbbell rows',
+          id: 'one-arm-row', m3d: 'cable-seated-single-arm-row', img: 'seated-cable-rows', imgNote: 'Same set-up as the cable row, but holding one handle with one hand.', replaces: 'Single-arm dumbbell rows',
           primary: ['lats'], secondary: ['midBack', 'biceps'],
           name: 'Single-arm cable row', muscles: 'Lats · upper back · biceps',
           sets: 3, reps: '8–12 each', rest: '60 s', heavy: HEAVY3,
@@ -134,7 +134,7 @@ window.GYM_PLAN = {
           alt: 'Single-arm row on the row machine (if its handles move independently)'
         },
         {
-          id: 'rear-delt-raise', free: true, img: 'lying-rear-lateral-raise', imgNote: '', replaces: 'Face pulls',
+          id: 'rear-delt-raise', m3d: 'dumbbell-laying-reverse-fly', free: true, img: 'lying-rear-lateral-raise', imgNote: '', replaces: 'Face pulls',
           primary: ['rearDelt'], secondary: ['midBack', 'traps'],
           name: 'Chest-supported rear-delt raise', muscles: 'Rear shoulders · upper back',
           sets: 3, reps: '12–15', rest: '60 s',
@@ -144,7 +144,7 @@ window.GYM_PLAN = {
           alt: 'Reverse pec deck machine, or cable face pull with a rope'
         },
         {
-          id: 'biceps-curl', img: 'bicep-curl-with-machine', imgNote: '', replaces: 'Barbell curls',
+          id: 'biceps-curl', m3d: 'machine-preacher-curl', img: 'bicep-curl-with-machine', imgNote: '', replaces: 'Barbell curls',
           primary: ['biceps'], secondary: ['forearms'],
           name: 'Machine biceps curl', muscles: 'Biceps',
           sets: 3, reps: '8–12', rest: '60 s', heavy: HEAVY3,
@@ -162,7 +162,7 @@ window.GYM_PLAN = {
       finisher: '10–15 min easy bike or walk to cool down.',
       exercises: [
         {
-          id: 'hack-squat', img: 'hack-squat-machine', imgNote: '', replaces: 'Squats',
+          id: 'hack-squat', m3d: 'machine-hack-squat', img: 'hack-squat-machine', imgNote: '', replaces: 'Squats',
           primary: ['quads', 'glutes'], secondary: ['adductors', 'hamstrings'],
           name: 'Hack squat machine', muscles: 'Thighs (quads) · glutes',
           sets: 3, reps: '8–12', rest: '2 min', heavy: HEAVY,
@@ -172,7 +172,7 @@ window.GYM_PLAN = {
           alt: 'Smith machine squat, or more sets of leg press'
         },
         {
-          id: 'back-extension', img: 'hyperextensions', imgNote: '', replaces: 'Deadlifts (hip hinge)',
+          id: 'back-extension', m3d: 'machine-45-degree-back-extension', img: 'hyperextensions', imgNote: '', replaces: 'Deadlifts (hip hinge)',
           primary: ['lowerBack', 'glutes'], secondary: ['hamstrings'],
           name: 'Back extension (45° bench)', muscles: 'Glutes · hamstrings · lower back',
           sets: 3, reps: '8–12', rest: '90 s', heavy: { sets: 3, reps: '6–10', rest: '2 min' },
@@ -182,7 +182,7 @@ window.GYM_PLAN = {
           alt: 'Seated back extension machine'
         },
         {
-          id: 'leg-press', img: 'leg-press', imgNote: 'Shown on a 45° leg press. A seated (horizontal) leg press works the same way.', replaces: 'Leg press',
+          id: 'leg-press', m3d: 'machine-leg-press', img: 'leg-press', imgNote: 'Shown on a 45° leg press. A seated (horizontal) leg press works the same way.', replaces: 'Leg press',
           primary: ['quads', 'glutes'], secondary: ['adductors', 'hamstrings'],
           name: 'Leg press', muscles: 'Thighs (quads) · glutes',
           sets: 3, reps: '8–12', rest: '2 min', heavy: HEAVY,
@@ -192,7 +192,7 @@ window.GYM_PLAN = {
           alt: 'Hack squat machine'
         },
         {
-          id: 'leg-curl', img: 'seated-leg-curl', imgNote: '', replaces: 'Leg curls',
+          id: 'leg-curl', m3d: 'seated-leg-curl', img: 'seated-leg-curl', imgNote: '', replaces: 'Leg curls',
           primary: ['hamstrings'], secondary: ['calves'],
           name: 'Seated leg curl', muscles: 'Back of thighs (hamstrings)',
           sets: 3, reps: '8–12', rest: '90 s', heavy: HEAVY3,
@@ -202,7 +202,7 @@ window.GYM_PLAN = {
           alt: 'Lying leg curl'
         },
         {
-          id: 'calf-press', img: 'calves-press-on-leg-machine', imgNote: '', replaces: 'Calf raises',
+          id: 'calf-press', m3d: 'calf-press', img: 'calves-press-on-leg-machine', imgNote: '', replaces: 'Calf raises',
           primary: ['calves'], secondary: [],
           name: 'Calf press on the leg press', muscles: 'Calves',
           sets: 3, reps: '12–15', rest: '60 s', heavy: { sets: 3, reps: '8–12', rest: '90 s' },
@@ -220,19 +220,19 @@ window.GYM_PLAN = {
       unit: 'moves', time: '≈ 15–20 min', rounds: true,
       finisher: 'Bell size: start with 12 kg for the deadlift, swing, squat and row. If pressing 12 kg overhead is too hard, use 8 kg for the press. Move up to 16 kg when 15 swings feel easy.',
       exercises: [
-        { id: 'kb-deadlift', img: 'kb-deadlift', imgNote: "The end photo shows one hand. Use both hands on the handle.", photo: true, primary: ["glutes", "hamstrings"], secondary: ["lowerBack", "quads", "forearms"],
+        { id: 'kb-deadlift', m3d: 'kettlebell-sumo-deadlift', img: 'kb-deadlift', imgNote: "The end photo shows one hand. Use both hands on the handle.", photo: true, primary: ["glutes", "hamstrings"], secondary: ["lowerBack", "quads", "forearms"],
           name: "Kettlebell deadlift", muscles: "Glutes \u00b7 hamstrings \u00b7 back", sets: 3, reps: "8", rest: 'circuit',
-          setup: ["Bell on the floor between your feet, feet hip-width."], how: ["Push your hips back, flat back, and grab the handle with both hands.", "Drive through your feet and stand tall, squeezing your glutes. Lower it the same way."], tip: "This teaches the hip hinge, the movement behind the swing. Always do it first.", alt: "" },
-        { id: 'kb-swing', img: 'kb-swing', single: 'Bottom of the swing: the hike', imgNote: "Top of the swing (no accurate photo, so none shown): you stand tall and straight like a plank, arms straight, bell floating at chest height. The photo shows one hand; beginners use both.", photo: true, primary: ["glutes", "hamstrings"], secondary: ["lowerBack", "abs", "forearms", "frontDelt"],
+          setup: ["Bell on the floor between your feet, feet a little wider than your hips, toes slightly out."], how: ["Push your hips back, flat back, and grab the handle with both hands.", "Drive through your feet and stand tall, squeezing your glutes. Lower it the same way."], tip: "This teaches the hip hinge, the movement behind the swing. Always do it first.", alt: "" },
+        { id: 'kb-swing', m3d: 'kettlebell-swing', img: 'kb-swing', single: 'Bottom of the swing: the hike', imgNote: "Top of the swing (no accurate photo, so none shown): you stand tall and straight like a plank, arms straight, bell floating at chest height. The photo shows one hand; beginners use both.", photo: true, primary: ["glutes", "hamstrings"], secondary: ["lowerBack", "abs", "forearms", "frontDelt"],
           name: "Two-hand kettlebell swing", muscles: "Glutes \u00b7 hamstrings \u00b7 core \u00b7 heart and lungs", sets: 3, reps: "10", rest: 'circuit',
           setup: ["Bell about a foot in front of you. Hinge and grab it with both hands."], how: ["Hike the bell back between your legs like a football snap.", "Snap your hips forward and squeeze your glutes hard. The bell floats up to chest height; your arms just guide it.", "Let it fall back, hinge to catch it, and go straight into the next rep. Park it on the floor at the end."], tip: "It\u2019s a hip snap, not a squat and not an arm lift. Breathe out sharply at the top. Weeks 1\u20132: do 5\u20136 good reps per round.", alt: "Kettlebell deadlift only, until the swing feels right" },
-        { id: 'kb-goblet', img: 'kb-goblet', imgNote: "", photo: true, primary: ["quads", "glutes"], secondary: ["adductors", "abs"],
+        { id: 'kb-goblet', m3d: 'kettlebell-goblet-squat', img: 'kb-goblet', imgNote: "", photo: true, primary: ["quads", "glutes"], secondary: ["adductors", "abs"],
           name: "Goblet squat", muscles: "Thighs \u00b7 glutes \u00b7 core", sets: 3, reps: "8", rest: 'circuit',
           setup: ["Hold the bell by the horns (the sides of the handle) at your chest, elbows down."], how: ["Sit down between your heels, chest up, as low as is comfortable.", "Stand up, pushing through your whole foot."], tip: "The bell in front helps you stay upright. Elbows brush the inside of your knees at the bottom.", alt: "" },
-        { id: 'kb-row', img: 'kb-row', imgNote: "", photo: true, primary: ["lats", "midBack"], secondary: ["biceps", "rearDelt"],
+        { id: 'kb-row', m3d: 'kettlebell-row-single', img: 'kb-row', imgNote: "", photo: true, primary: ["lats", "midBack"], secondary: ["biceps", "rearDelt"],
           name: "One-arm kettlebell row", muscles: "Back \u00b7 biceps", sets: 3, reps: "8 each arm", rest: 'circuit',
           setup: ["Staggered stance, one hand on your knee or a chair, flat back, bell in the other hand."], how: ["Pull the bell to your hip, elbow close to your body.", "Lower it until your arm is straight. Do all reps, then switch."], tip: "Keep your shoulders square. Don\u2019t twist to lift it.", alt: "" },
-        { id: 'kb-press', img: 'kb-press', imgNote: "", photo: true, primary: ["frontDelt", "sideDelt"], secondary: ["triceps", "abs", "traps"],
+        { id: 'kb-press', m3d: 'single-arm-kettlebell-military-press-to-side', img: 'kb-press', imgNote: "", photo: true, primary: ["frontDelt", "sideDelt"], secondary: ["triceps", "abs", "traps"],
           name: "One-arm overhead press", muscles: "Shoulders \u00b7 triceps \u00b7 core", sets: 3, reps: "5 each arm", rest: 'circuit',
           setup: ["Bell at your shoulder (the rack), resting on the back of your forearm, wrist straight."], how: ["Squeeze your glutes and stomach, then press straight up until your arm is straight.", "Lower it back to your shoulder with control. Do all reps, then switch."], tip: "If the bell is too heavy to press, use a lighter one or press it bottom-up from a half-kneeling position.", alt: "" }
       ]

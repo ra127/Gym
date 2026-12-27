@@ -26,7 +26,14 @@
         <div><b>${esc(d.reps)}</b><span>${/\d s\b/.test(d.reps) ? (day.kind === 'warmup' ? 'time' : 'hold') : 'reps'}</span></div>
         <div><b>${esc(d.rest === 'circuit' ? 'next move' : d.rest)}</b><span>${d.rest === 'circuit' ? 'then' : 'rest'}</span></div>
       </div>`}
-      ${ex.img ? `<div class="block">
+      ${ex.m3d ? `<div class="block v3d" data-m3d="${esc(ex.m3d)}">
+        <div class="blabel">Watch it in 3D <span class="sub">swipe sideways to turn</span></div>
+        <div class="stage"><div class="hint">Loading 3D…</div></div>
+        <div class="ctl"><button type="button" data-act="play">❚❚ Pause</button><button type="button" data-act="speed">🐢 Slow motion</button></div>
+        <div class="blabel small">Right form vs. common mistakes</div>
+        <div class="forms"></div>
+        <div class="flip" hidden><button type="button" data-wrong="1">✗ Show the mistake</button><button type="button" data-wrong="0">✓ Show it done right</button></div>
+      </div>` : ex.img ? `<div class="block">
         <div class="blabel">${day.kind !== 'gym' ? 'How it looks' : ex.free ? 'How it looks (free weights)' : ex.imgNote && ex.imgNote.startsWith('Free-weight') ? 'Free-weight version (no machine drawing)' : 'The machine'}</div>
         <div class="real${ex.photo ? ' photo' : ''}">
           <figure${ex.single ? ' class="wide"' : ''}><img src="img/${ex.img}-1.webp" alt="${esc(ex.name)}, ${ex.single ? esc(ex.single) : 'start'}" loading="lazy" width="220" height="220"><figcaption>${ex.single ? esc(ex.single) : 'Start'}</figcaption></figure>
@@ -82,7 +89,7 @@
     ${day.exercises.map((e, i) => exCard(e, i, day)).join('')}
     ${day.finisher ? `<div class="card step"><div class="ic">${day.kind === 'warmup' ? '✅' : '🚶'}</div><p><b>${day.kind === 'warmup' ? 'Then' : 'Finish'}</b>${esc(day.finisher)}</p></div>` : ''}
     ${day.exercises.some((e) => !e.nolog) ? `<button class="reset" type="button" data-reset="${day.id}">Clear today’s ticks (keeps weights)</button>` : ''}
-    <p class="foot">Drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Warm-up photos: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> (public domain). Muscle maps: original. General information, not medical advice.</p>`;
+    <p class="foot">3D models and moves: <a href="https://github.com/cihataykas/talktofit-3d-exercises">TalktoFit 3D Exercises</a> (MIT); gym machines in 3D: <a href="https://github.com/devteamdrew/gym3d">gym3d</a> (MIT). Drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, CC BY-SA 4.0. Warm-up photos: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> (public domain). Muscle maps: original. General information, not medical advice.</p>`;
   }
 
   const tabs = document.getElementById('tabs');
@@ -101,6 +108,7 @@
     } else {
       app.innerHTML = dayView(plan.days.find((d) => d.id === tab));
     }
+    window.dispatchEvent(new Event('gym:render'));
     window.scrollTo(0, 0);
   }
 
